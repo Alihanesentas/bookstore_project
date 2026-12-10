@@ -1,0 +1,11 @@
+# commit: 208ca7655bd273249aabd3f0a30f4ebc4d00ad1d
+# python: Python 3.12.13
+# date: 2026-12-10T12:05:32Z
+
+coverage==7.18.0
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+pygments==2.21.0
+pytest==8.4.2
+pytest-cov==7.1.0
