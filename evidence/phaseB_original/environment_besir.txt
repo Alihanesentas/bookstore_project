@@ -1,0 +1,6 @@
+OS: Microsoft Windows [Version 10.0.26300.10251]
+Python 3.12.10 AMD64
+coverage   7.18.0
+pluggy     1.7.0
+pytest     8.4.2
+pytest-cov 7.1.0
