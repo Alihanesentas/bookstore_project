@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0
+rootdir: /private/tmp/claude-501/s/011482263536/scratchpad/orig_exp
+plugins: cov-7.1.0
+collected 105 items / 9 deselected / 96 selected
+
+tests/test_orders.py .........................................           [ 42%]
+tests/test_pricing.py .................................................. [ 94%]
+...                                                                      [ 97%]
+tests/test_starter.py ..                                                 [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.13-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+======================= 96 passed, 9 deselected in 0.09s =======================
