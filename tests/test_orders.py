@@ -190,6 +190,9 @@ def test_unknown_sku_raises_value_error():
         pytest.param(3, PRICE, False, True, True, 7_200, 7, id="EP-5_R-O7"),
         pytest.param(2, 6_000, True, False, False, 10_700, 8, id="EP-6_R-O7"),
         pytest.param(4, 5_000, False, False, False, 20_000, 6, id="EP-7_R-O7"),
+        # coupon and express separately: EP-5 alone cannot detect swapped flags
+        pytest.param(3, PRICE, False, True, False, 6_700, 7, id="EP-8_R-O7"),
+        pytest.param(3, PRICE, False, False, True, 7_500, 7, id="EP-9_R-O7"),
     ],
 )
 def test_place_representative_valid(quantity, unit_price, premium, coupon, express,

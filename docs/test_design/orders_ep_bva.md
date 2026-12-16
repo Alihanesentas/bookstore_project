@@ -157,6 +157,12 @@ Initial stock 10. These rows also check that subtotal and flags reach the pricin
 | EP-5 | 3 | 2,000 | False | True | True | 7,200 | 7 | EP-Q1, coupon and express |
 | EP-6 | 2 | 6,000 | True | False | False | 10,700 | 8 | EP-Q1, premium |
 | EP-7 | 4 | 5,000 | False | False | False | 20,000 | 6 | EP-Q1, free shipping |
+| EP-8 | 3 | 2,000 | False | True | False | 6,700 | 7 | EP-Q1, coupon only |
+| EP-9 | 3 | 2,000 | False | False | True | 7,500 | 7 | EP-Q1, express only |
+
+EP-8 and EP-9 were added on 16 Dec after the coverage analysis. EP-5 sets coupon and express
+together, so it cannot show whether `place` passes the two flags in the right order (see
+`evidence/coverage/orders_gap_analysis.md`).
 
 The premium row avoids a subtotal of exactly 10,000. That threshold belongs to the pricing
 design (BV-D5, BV-T5); using it here would mix a possible pricing defect into the orders tests.
