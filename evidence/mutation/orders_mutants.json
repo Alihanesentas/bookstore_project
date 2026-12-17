@@ -1,0 +1,38 @@
+[
+  {
+    "id": "M5",
+    "file": "bookstore/orders.py",
+    "line": 14,
+    "operator": "relational",
+    "original": "        if quantity > self.stock[sku]:",
+    "mutated": "        if quantity >= self.stock[sku]:",
+    "probe": [["place", "O1", "A", 5, 2000]]
+  },
+  {
+    "id": "M6",
+    "file": "bookstore/orders.py",
+    "line": 30,
+    "operator": "relational",
+    "original": "        if order['status'] != 'PLACED':",
+    "mutated": "        if order['status'] == 'PLACED':",
+    "probe": [["place", "O1", "A", 2, 2000], ["cancel", "O1"]]
+  },
+  {
+    "id": "M7",
+    "file": "bookstore/orders.py",
+    "line": 12,
+    "operator": "Boolean",
+    "original": "        if sku not in self.stock or quantity <= 0 or unit_price <= 0:",
+    "mutated": "        if sku not in self.stock and quantity <= 0 or unit_price <= 0:",
+    "probe": [["place", "O1", "Z", 1, 2000]]
+  },
+  {
+    "id": "M8",
+    "file": "bookstore/orders.py",
+    "line": 12,
+    "operator": "Boolean",
+    "original": "        if sku not in self.stock or quantity <= 0 or unit_price <= 0:",
+    "mutated": "        if sku not in self.stock or quantity <= 0 and unit_price <= 0:",
+    "probe": [["place", "O1", "A", 1, 0]]
+  }
+]

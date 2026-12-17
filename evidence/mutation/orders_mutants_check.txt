@@ -1,0 +1,32 @@
+M5  bookstore/orders.py:14  (relational)
+  - if quantity > self.stock[sku]:
+  + if quantity >= self.stock[sku]:
+  probe:    [['place', 'O1', 'A', 5, 2000]]
+  original: no exception, stock {'A': 0}, orders {'O1': 'PLACED'}
+  mutant:   ValueError, stock {'A': 5}, orders {}
+  valid, not equivalent
+
+M6  bookstore/orders.py:30  (relational)
+  - if order['status'] != 'PLACED':
+  + if order['status'] == 'PLACED':
+  probe:    [['place', 'O1', 'A', 2, 2000], ['cancel', 'O1']]
+  original: no exception, stock {'A': 5}, orders {'O1': 'CANCELLED'}
+  mutant:   ValueError, stock {'A': 3}, orders {'O1': 'PLACED'}
+  valid, not equivalent
+
+M7  bookstore/orders.py:12  (Boolean)
+  - if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+  + if sku not in self.stock and quantity <= 0 or unit_price <= 0:
+  probe:    [['place', 'O1', 'Z', 1, 2000]]
+  original: ValueError, stock {'A': 5}, orders {}
+  mutant:   KeyError, stock {'A': 5}, orders {}
+  valid, not equivalent
+
+M8  bookstore/orders.py:12  (Boolean)
+  - if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+  + if sku not in self.stock or quantity <= 0 and unit_price <= 0:
+  probe:    [['place', 'O1', 'A', 1, 0]]
+  original: ValueError, stock {'A': 5}, orders {}
+  mutant:   no exception, stock {'A': 4}, orders {'O1': 'PLACED'}
+  valid, not equivalent
+
