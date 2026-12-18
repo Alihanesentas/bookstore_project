@@ -1,0 +1,11 @@
+baseline  starter  survived tests=2
+baseline  extended survived tests=107
+M1        starter  survived failed=0/2
+M1        extended killed   failed=5/107
+M2        starter  survived failed=0/2
+M2        extended killed   failed=9/107
+M3        starter  survived failed=0/2
+M3        extended killed   failed=8/107
+M4        starter  killed   failed=1/2
+M4        extended killed   failed=20/107
+commit c7adc25; results written to evidence/mutation/pricing_mutants_results.json

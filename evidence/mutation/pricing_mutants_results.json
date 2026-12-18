@@ -1,0 +1,138 @@
+{
+  "commit": "c7adc25",
+  "python": "3.12.13",
+  "baseline": {
+    "starter": {
+      "outcome": "survived",
+      "tests": 2,
+      "failing": []
+    },
+    "extended": {
+      "outcome": "survived",
+      "tests": 107,
+      "failing": []
+    }
+  },
+  "mutants": [
+    {
+      "id": "M1",
+      "file": "bookstore/pricing.py",
+      "line": 4,
+      "operator": "relational",
+      "original": "    if premium and subtotal >= 10000:",
+      "mutated": "    if premium and subtotal > 10000:",
+      "starter": {
+        "outcome": "survived",
+        "tests": 2,
+        "failing": []
+      },
+      "extended": {
+        "outcome": "killed",
+        "tests": 107,
+        "failing": [
+          "test_pricing::test_discount_rate_boundaries[BV-D5_R-P2]",
+          "test_pricing::test_discount_rate_boundaries[BV-D8_R-P3]",
+          "test_pricing::test_order_total_boundaries[BV-T5_R-P2_R-P6]",
+          "test_pricing::test_discount_decision_table[DC1/DR1_R-P2_R-P3]",
+          "test_pricing::test_discount_decision_table[DC2/DR1_R-P2]"
+        ]
+      }
+    },
+    {
+      "id": "M2",
+      "file": "bookstore/pricing.py",
+      "line": 16,
+      "operator": "relational",
+      "original": "    if subtotal >= 15000:",
+      "mutated": "    if subtotal > 15000:",
+      "starter": {
+        "outcome": "survived",
+        "tests": 2,
+        "failing": []
+      },
+      "extended": {
+        "outcome": "killed",
+        "tests": 107,
+        "failing": [
+          "test_pricing::test_shipping_fee_boundaries[BV-S4_R-P4]",
+          "test_pricing::test_shipping_fee_boundaries[BV-S7_R-P4]",
+          "test_pricing::test_shipping_fee_boundaries[BV-S9_R-P4]",
+          "test_pricing::test_order_total_boundaries[BV-T8_R-P4_R-P7]",
+          "test_pricing::test_order_total_boundaries[BV-T9_R-P4_R-P7]",
+          "test_pricing::test_shipping_decision_table[SC1/SR1_R-P4]",
+          "test_pricing::test_shipping_decision_table[SC2/SR1_R-P4]",
+          "test_pricing::test_shipping_decision_table[SC3/SR1_R-P4]",
+          "test_pricing::test_shipping_decision_table[SC4/SR1_R-P4]"
+        ]
+      }
+    },
+    {
+      "id": "M3",
+      "file": "bookstore/pricing.py",
+      "line": 19,
+      "operator": "constant",
+      "original": "        return 500",
+      "mutated": "        return 1000",
+      "starter": {
+        "outcome": "survived",
+        "tests": 2,
+        "failing": []
+      },
+      "extended": {
+        "outcome": "killed",
+        "tests": 107,
+        "failing": [
+          "test_orders::test_place_representative_valid[EP-6_R-O7]",
+          "test_pricing::test_shipping_fee_boundaries[BV-S6_R-P5]",
+          "test_pricing::test_order_total_boundaries[BV-T3_R-P1_R-P6]",
+          "test_pricing::test_order_total_boundaries[BV-T4_R-P6_round-down]",
+          "test_pricing::test_order_total_boundaries[BV-T5_R-P2_R-P6]",
+          "test_pricing::test_order_total_boundaries[BV-T6_R-P6_round-down]",
+          "test_pricing::test_shipping_decision_table[SC5/SR2_R-P5]",
+          "test_pricing::test_shipping_decision_table[SC6/SR2_R-P5]"
+        ]
+      }
+    },
+    {
+      "id": "M4",
+      "file": "bookstore/pricing.py",
+      "line": 22,
+      "operator": "constant",
+      "original": "    return 1000",
+      "mutated": "    return 1500",
+      "starter": {
+        "outcome": "killed",
+        "tests": 2,
+        "failing": [
+          "test_starter::test_standard_shipping"
+        ]
+      },
+      "extended": {
+        "outcome": "killed",
+        "tests": 107,
+        "failing": [
+          "test_orders::test_place_valid_boundaries[BV-Q3_R-O3_R-O7]",
+          "test_orders::test_place_valid_boundaries[BV-Q4_R-O5_R-O7]",
+          "test_orders::test_place_valid_boundaries[BV-Q5_R-O5_R-O7]",
+          "test_orders::test_place_valid_boundaries[BV-U3_R-O4_R-O7]",
+          "test_orders::test_place_valid_boundaries[BV-K2_R-O5_R-O7]",
+          "test_orders::test_place_valid_boundaries[BV-K3_R-O5_R-O7]",
+          "test_orders::test_second_order_within_remaining_stock[BV-K4_R-O5_R-O7]",
+          "test_orders::test_second_order_within_remaining_stock[BV-K5_R-O5_R-O7]",
+          "test_orders::test_duplicate_id_different_data_keeps_first_order",
+          "test_orders::test_id_of_rejected_order_is_still_free",
+          "test_orders::test_order_changes_only_its_own_sku",
+          "test_orders::test_place_representative_valid[EP-4_R-O7]",
+          "test_orders::test_place_representative_valid[EP-8_R-O7]",
+          "test_pricing::test_shipping_fee_boundaries[BV-S2_R-P1_R-P5]",
+          "test_pricing::test_shipping_fee_boundaries[BV-S3_R-P5]",
+          "test_pricing::test_order_total_boundaries[BV-T2_R-P1_R-P6]",
+          "test_pricing::test_order_total_boundaries[BV-T10_R-P6_sub-cent]",
+          "test_pricing::test_representative_partition_values[EP-5_S2_R-P5]",
+          "test_pricing::test_shipping_decision_table[SC8/SR4_R-P5]",
+          "test_starter::test_standard_shipping"
+        ]
+      }
+    }
+  ]
+}

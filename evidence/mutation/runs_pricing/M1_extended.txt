@@ -1,0 +1,130 @@
+# M1 vs extended suite: pytest -q -rf -p no:cacheprovider --junitxml=/var/folders/0s/rggf_js519j8hsgy53fr_jx80000gn/T/tmpkcq426f4/junit.xml tests
+# bookstore/pricing.py:4
+# - if premium and subtotal >= 10000:
+# + if premium and subtotal > 10000:
+..................................................F..F.............F.... [ 67%]
+.........FF........................                                      [100%]
+=================================== FAILURES ===================================
+__________________ test_discount_rate_boundaries[BV-D5_R-P2] ___________________
+
+subtotal = 10000, premium = True, coupon = False, expected = 15
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, expected",
+        [
+            pytest.param(0, False, False, 0, id="BV-D2_R-P1_R-P3"),
+            pytest.param(1, True, False, 10, id="BV-D3_R-P2"),
+            pytest.param(9_999, True, False, 10, id="BV-D4_R-P2"),
+            pytest.param(10_000, True, False, 15, id="BV-D5_R-P2"),
+            pytest.param(10_001, True, False, 15, id="BV-D6_R-P2"),
+            pytest.param(10_000, False, True, 5, id="BV-D7_R-P3"),
+            pytest.param(10_000, True, True, 15, id="BV-D8_R-P3"),
+        ],
+    )
+    def test_discount_rate_boundaries(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests/test_pricing.py:40: AssertionError
+__________________ test_discount_rate_boundaries[BV-D8_R-P3] ___________________
+
+subtotal = 10000, premium = True, coupon = True, expected = 15
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, expected",
+        [
+            pytest.param(0, False, False, 0, id="BV-D2_R-P1_R-P3"),
+            pytest.param(1, True, False, 10, id="BV-D3_R-P2"),
+            pytest.param(9_999, True, False, 10, id="BV-D4_R-P2"),
+            pytest.param(10_000, True, False, 15, id="BV-D5_R-P2"),
+            pytest.param(10_001, True, False, 15, id="BV-D6_R-P2"),
+            pytest.param(10_000, False, True, 5, id="BV-D7_R-P3"),
+            pytest.param(10_000, True, True, 15, id="BV-D8_R-P3"),
+        ],
+    )
+    def test_discount_rate_boundaries(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, True)
+
+tests/test_pricing.py:40: AssertionError
+_________________ test_order_total_boundaries[BV-T5_R-P2_R-P6] _________________
+
+subtotal = 10000, premium = True, coupon = False, express = False
+expected = 9000
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T2_R-P1_R-P6"),
+            pytest.param(0, True, False, False, 500, id="BV-T3_R-P1_R-P6"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T4_R-P6_round-down"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T5_R-P2_R-P6"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T6_R-P6_round-down"),
+            pytest.param(14_999, False, True, True, 15_750, id="BV-T7_R-P5_R-P6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T8_R-P4_R-P7"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T9_R-P4_R-P7"),
+            pytest.param(19, False, True, False, 1_019, id="BV-T10_R-P6_sub-cent"),
+        ],
+    )
+    def test_order_total_boundaries(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 9500 == 9000
+E        +  where 9500 = order_total(10000, True, False, False)
+
+tests/test_pricing.py:96: AssertionError
+_______________ test_discount_decision_table[DC1/DR1_R-P2_R-P3] ________________
+
+subtotal = 10000, premium = True, coupon = True, expected = 15
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, expected",
+        [
+            pytest.param(10_000, True, True, 15, id="DC1/DR1_R-P2_R-P3"),
+            pytest.param(10_000, True, False, 15, id="DC2/DR1_R-P2"),
+            pytest.param(10_000, False, True, 5, id="DC3/DR3_R-P3"),
+            pytest.param(10_000, False, False, 0, id="DC4/DR4_R-P3"),
+            pytest.param(9_999, True, True, 10, id="DC5/DR2_R-P2_R-P3"),
+            pytest.param(9_999, True, False, 10, id="DC6/DR2_R-P2"),
+            pytest.param(9_999, False, True, 5, id="DC7/DR3_R-P3"),
+            pytest.param(9_999, False, False, 0, id="DC8/DR4_R-P3"),
+        ],
+    )
+    def test_discount_decision_table(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, True)
+
+tests/test_pricing.py:154: AssertionError
+__________________ test_discount_decision_table[DC2/DR1_R-P2] __________________
+
+subtotal = 10000, premium = True, coupon = False, expected = 15
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, expected",
+        [
+            pytest.param(10_000, True, True, 15, id="DC1/DR1_R-P2_R-P3"),
+            pytest.param(10_000, True, False, 15, id="DC2/DR1_R-P2"),
+            pytest.param(10_000, False, True, 5, id="DC3/DR3_R-P3"),
+            pytest.param(10_000, False, False, 0, id="DC4/DR4_R-P3"),
+            pytest.param(9_999, True, True, 10, id="DC5/DR2_R-P2_R-P3"),
+            pytest.param(9_999, True, False, 10, id="DC6/DR2_R-P2"),
+            pytest.param(9_999, False, True, 5, id="DC7/DR3_R-P3"),
+            pytest.param(9_999, False, False, 0, id="DC8/DR4_R-P3"),
+        ],
+    )
+    def test_discount_decision_table(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests/test_pricing.py:154: AssertionError
+- generated xml file: /var/folders/0s/rggf_js519j8hsgy53fr_jx80000gn/T/tmpkcq426f4/junit.xml -
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_discount_rate_boundaries[BV-D5_R-P2] - ass...
+FAILED tests/test_pricing.py::test_discount_rate_boundaries[BV-D8_R-P3] - ass...
+FAILED tests/test_pricing.py::test_order_total_boundaries[BV-T5_R-P2_R-P6] - ...
+FAILED tests/test_pricing.py::test_discount_decision_table[DC1/DR1_R-P2_R-P3]
+FAILED tests/test_pricing.py::test_discount_decision_table[DC2/DR1_R-P2] - as...
+5 failed, 102 passed in 0.52s

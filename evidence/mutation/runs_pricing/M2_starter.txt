@@ -1,0 +1,7 @@
+# M2 vs starter suite: pytest -q -rf -p no:cacheprovider --junitxml=/var/folders/0s/rggf_js519j8hsgy53fr_jx80000gn/T/tmpw0albmzu/junit.xml tests/test_starter.py
+# bookstore/pricing.py:16
+# - if subtotal >= 15000:
+# + if subtotal > 15000:
+..                                                                       [100%]
+- generated xml file: /var/folders/0s/rggf_js519j8hsgy53fr_jx80000gn/T/tmpw0albmzu/junit.xml -
+2 passed in 0.01s

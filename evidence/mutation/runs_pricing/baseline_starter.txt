@@ -1,0 +1,4 @@
+# baseline vs starter suite: pytest -q -rf -p no:cacheprovider --junitxml=/var/folders/0s/rggf_js519j8hsgy53fr_jx80000gn/T/tmppq7yt35p/junit.xml tests/test_starter.py
+..                                                                       [100%]
+- generated xml file: /var/folders/0s/rggf_js519j8hsgy53fr_jx80000gn/T/tmppq7yt35p/junit.xml -
+2 passed in 0.05s

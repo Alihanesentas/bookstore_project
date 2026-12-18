@@ -1,0 +1,7 @@
+# M3 vs starter suite: pytest -q -rf -p no:cacheprovider --junitxml=/var/folders/0s/rggf_js519j8hsgy53fr_jx80000gn/T/tmpwi4bd_02/junit.xml tests/test_starter.py
+# bookstore/pricing.py:19
+# - return 500
+# + return 1000
+..                                                                       [100%]
+- generated xml file: /var/folders/0s/rggf_js519j8hsgy53fr_jx80000gn/T/tmpwi4bd_02/junit.xml -
+2 passed in 0.01s

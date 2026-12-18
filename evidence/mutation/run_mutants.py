@@ -3,6 +3,11 @@
 Usage (from the project root, with the project's Python 3.12):
 
     python evidence/mutation/run_mutants.py evidence/mutation/orders_mutants.json
+    python evidence/mutation/run_mutants.py evidence/mutation/pricing_mutants.json \
+        evidence/mutation/runs_pricing
+
+The optional second argument is the folder for the pytest logs (default: runs/ next to the JSON
+file). Pricing uses its own folder so its baseline logs do not overwrite those of the orders run.
 
 For every mutant and every suite a fresh copy of the committed code and tests is exported from
 Git (`git archive HEAD`) into a temporary folder, the single mutated line is written there and
@@ -16,7 +21,7 @@ Classification per run:
     timeout   pytest did not finish within TIMEOUT seconds
 
 Outputs, next to the JSON file:
-    runs/<ID>_<suite>.txt     full pytest output of every run
+    runs/<ID>_<suite>.txt     full pytest output of every run (or in the given log folder)
     <name>_results.json       classification and failing tests per mutant and suite
 """
 
@@ -93,7 +98,7 @@ def run_suite(mutant, suite, log_dir):
 def main():
     mutants_file = Path(sys.argv[1]).resolve()
     mutants = json.loads(mutants_file.read_text(encoding='utf-8'))
-    log_dir = mutants_file.parent / 'runs'
+    log_dir = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else mutants_file.parent / 'runs'
     log_dir.mkdir(exist_ok=True)
     commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT,
                             capture_output=True, text=True, check=True).stdout.strip()
