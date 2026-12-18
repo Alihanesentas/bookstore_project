@@ -1,0 +1,11 @@
+baseline  starter  survived tests=2
+baseline  extended survived tests=107
+M5        starter  survived failed=0/2
+M5        extended killed   failed=3/107
+M6        starter  survived failed=0/2
+M6        extended killed   failed=7/107
+M7        starter  survived failed=0/2
+M7        extended killed   failed=4/107
+M8        starter  survived failed=0/2
+M8        extended killed   failed=4/107
+commit 6660d5d; results written to evidence/mutation/orders_mutants_results.json

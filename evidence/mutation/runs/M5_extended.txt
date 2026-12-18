@@ -1,0 +1,124 @@
+# M5 vs extended suite: pytest -q -rf -p no:cacheprovider --junitxml=C:\Users\BESIR_~1\AppData\Local\Temp\tmpl4_456_8\junit.xml tests
+# bookstore/orders.py:14
+# - if quantity > self.stock[sku]:
+# + if quantity >= self.stock[sku]:
+..F.F.........F......................................................... [ 67%]
+...................................                                      [100%]
+================================== FAILURES ===================================
+________________ test_place_valid_boundaries[BV-Q5_R-O5_R-O7] _________________
+
+stock = 5, quantity = 5, unit_price = 2000, expected_total = 11000
+stock_after = 0
+
+    @pytest.mark.parametrize(
+        "stock, quantity, unit_price, expected_total, stock_after",
+        [
+            pytest.param(5, 1, PRICE, 3_000, 4, id="BV-Q3_R-O3_R-O7"),
+            pytest.param(5, 4, PRICE, 9_000, 1, id="BV-Q4_R-O5_R-O7"),
+            pytest.param(5, 5, PRICE, 11_000, 0, id="BV-Q5_R-O5_R-O7"),
+            pytest.param(5, 1, 1, 1_001, 4, id="BV-U3_R-O4_R-O7"),
+            pytest.param(1, 1, PRICE, 3_000, 0, id="BV-K2_R-O5_R-O7"),
+            pytest.param(2, 1, PRICE, 3_000, 1, id="BV-K3_R-O5_R-O7"),
+        ],
+    )
+    def test_place_valid_boundaries(stock, quantity, unit_price, expected_total, stock_after):
+        store = Bookstore({'A': stock})
+>       store.place('O1', 'A', quantity, unit_price)
+
+tests\test_orders.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000029ECF50E750>
+order_id = 'O1', sku = 'A', quantity = 5, unit_price = 2000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore\orders.py:15: ValueError
+________________ test_place_valid_boundaries[BV-K2_R-O5_R-O7] _________________
+
+stock = 1, quantity = 1, unit_price = 2000, expected_total = 3000
+stock_after = 0
+
+    @pytest.mark.parametrize(
+        "stock, quantity, unit_price, expected_total, stock_after",
+        [
+            pytest.param(5, 1, PRICE, 3_000, 4, id="BV-Q3_R-O3_R-O7"),
+            pytest.param(5, 4, PRICE, 9_000, 1, id="BV-Q4_R-O5_R-O7"),
+            pytest.param(5, 5, PRICE, 11_000, 0, id="BV-Q5_R-O5_R-O7"),
+            pytest.param(5, 1, 1, 1_001, 4, id="BV-U3_R-O4_R-O7"),
+            pytest.param(1, 1, PRICE, 3_000, 0, id="BV-K2_R-O5_R-O7"),
+            pytest.param(2, 1, PRICE, 3_000, 1, id="BV-K3_R-O5_R-O7"),
+        ],
+    )
+    def test_place_valid_boundaries(stock, quantity, unit_price, expected_total, stock_after):
+        store = Bookstore({'A': stock})
+>       store.place('O1', 'A', quantity, unit_price)
+
+tests\test_orders.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000029ECF501550>
+order_id = 'O1', sku = 'A', quantity = 1, unit_price = 2000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore\orders.py:15: ValueError
+__________ test_second_order_within_remaining_stock[BV-K5_R-O5_R-O7] __________
+
+shop = <bookstore.orders.Bookstore object at 0x0000029ECF500FE0>
+second_quantity = 2, expected_total = 5000, stock_after = 0
+
+    @pytest.mark.parametrize(
+        "second_quantity, expected_total, stock_after",
+        [
+            pytest.param(1, 3_000, 1, id="BV-K4_R-O5_R-O7"),
+            pytest.param(2, 5_000, 0, id="BV-K5_R-O5_R-O7"),
+        ],
+    )
+    def test_second_order_within_remaining_stock(shop, second_quantity, expected_total,
+                                                 stock_after):
+        shop.place('O1', 'A', 3, PRICE)
+>       shop.place('O2', 'A', second_quantity, PRICE)
+
+tests\test_orders.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000029ECF500FE0>
+order_id = 'O2', sku = 'A', quantity = 2, unit_price = 2000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore\orders.py:15: ValueError
+- generated xml file: C:\Users\BESIR_~1\AppData\Local\Temp\tmpl4_456_8\junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-Q5_R-O5_R-O7] - V...
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-K2_R-O5_R-O7] - V...
+FAILED tests/test_orders.py::test_second_order_within_remaining_stock[BV-K5_R-O5_R-O7]
+3 failed, 104 passed in 0.25s

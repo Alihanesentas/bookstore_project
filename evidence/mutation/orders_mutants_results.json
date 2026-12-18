@@ -1,0 +1,112 @@
+{
+  "commit": "6660d5d",
+  "python": "3.12.10",
+  "baseline": {
+    "starter": {
+      "outcome": "survived",
+      "tests": 2,
+      "failing": []
+    },
+    "extended": {
+      "outcome": "survived",
+      "tests": 107,
+      "failing": []
+    }
+  },
+  "mutants": [
+    {
+      "id": "M5",
+      "file": "bookstore/orders.py",
+      "line": 14,
+      "operator": "relational",
+      "original": "        if quantity > self.stock[sku]:",
+      "mutated": "        if quantity >= self.stock[sku]:",
+      "starter": {
+        "outcome": "survived",
+        "tests": 2,
+        "failing": []
+      },
+      "extended": {
+        "outcome": "killed",
+        "tests": 107,
+        "failing": [
+          "test_orders::test_place_valid_boundaries[BV-Q5_R-O5_R-O7]",
+          "test_orders::test_place_valid_boundaries[BV-K2_R-O5_R-O7]",
+          "test_orders::test_second_order_within_remaining_stock[BV-K5_R-O5_R-O7]"
+        ]
+      }
+    },
+    {
+      "id": "M6",
+      "file": "bookstore/orders.py",
+      "line": 30,
+      "operator": "relational",
+      "original": "        if order['status'] != 'PLACED':",
+      "mutated": "        if order['status'] == 'PLACED':",
+      "starter": {
+        "outcome": "survived",
+        "tests": 2,
+        "failing": []
+      },
+      "extended": {
+        "outcome": "killed",
+        "tests": 107,
+        "failing": [
+          "test_orders::test_duplicate_id_of_cancelled_order",
+          "test_orders::test_cancel_placed_order_restores_stock",
+          "test_orders::test_shipped_is_terminal[ST-I5_R-O8_R-O11]",
+          "test_orders::test_cancelled_is_terminal[ST-I7_R-O8_R-O11]",
+          "test_orders::test_cancelled_is_terminal[ST-I8_R-O10_R-O11]",
+          "test_orders::test_cancel_restores_only_its_own_quantity",
+          "test_orders::test_ship_one_cancel_other"
+        ]
+      }
+    },
+    {
+      "id": "M7",
+      "file": "bookstore/orders.py",
+      "line": 12,
+      "operator": "Boolean",
+      "original": "        if sku not in self.stock or quantity <= 0 or unit_price <= 0:",
+      "mutated": "        if sku not in self.stock and quantity <= 0 or unit_price <= 0:",
+      "starter": {
+        "outcome": "survived",
+        "tests": 2,
+        "failing": []
+      },
+      "extended": {
+        "outcome": "killed",
+        "tests": 107,
+        "failing": [
+          "test_orders::test_place_invalid_boundaries[BV-Q2_R-O3_R-O6]",
+          "test_orders::test_id_of_rejected_order_is_still_free",
+          "test_orders::test_unknown_sku_raises_value_error",
+          "test_orders::test_rejected_order_is_unknown_for_ship"
+        ]
+      }
+    },
+    {
+      "id": "M8",
+      "file": "bookstore/orders.py",
+      "line": 12,
+      "operator": "Boolean",
+      "original": "        if sku not in self.stock or quantity <= 0 or unit_price <= 0:",
+      "mutated": "        if sku not in self.stock or quantity <= 0 and unit_price <= 0:",
+      "starter": {
+        "outcome": "survived",
+        "tests": 2,
+        "failing": []
+      },
+      "extended": {
+        "outcome": "killed",
+        "tests": 107,
+        "failing": [
+          "test_orders::test_place_invalid_boundaries[BV-Q2_R-O3_R-O6]",
+          "test_orders::test_place_invalid_boundaries[BV-U2_R-O4_R-O6]",
+          "test_orders::test_id_of_rejected_order_is_still_free",
+          "test_orders::test_rejected_order_is_unknown_for_ship"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+# M6 vs extended suite: pytest -q -rf -p no:cacheprovider --junitxml=C:\Users\BESIR_~1\AppData\Local\Temp\tmp39jcmok0\junit.xml tests
+# bookstore/orders.py:30
+# - if order['status'] != 'PLACED':
+# + if order['status'] == 'PLACED':
+...................F..............F....F.FFF.F.......................... [ 67%]
+...................................                                      [100%]
+================================== FAILURES ===================================
+____________________ test_duplicate_id_of_cancelled_order _____________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001928FEF01D0>
+
+    def test_duplicate_id_of_cancelled_order(shop):
+        """EP-I0c / ST-I9, R-O1, R-O11"""
+        shop.place('O1', 'A', 1, PRICE)
+>       shop.cancel('O1')
+
+tests\test_orders.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001928FEF01D0>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+___________________ test_cancel_placed_order_restores_stock ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001928FEF1B80>
+
+    def test_cancel_placed_order_restores_stock(shop):
+        """ST-V3, R-O8, R-O10"""
+        shop.place('O1', 'A', 2, PRICE)
+>       shop.cancel('O1')
+
+tests\test_orders.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001928FEF1B80>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+_________________ test_shipped_is_terminal[ST-I5_R-O8_R-O11] __________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001928FEF3080>
+event = 'cancel'
+
+    @pytest.mark.parametrize(
+        "event",
+        [
+            pytest.param('ship', id="ST-I4_R-O11"),
+            pytest.param('cancel', id="ST-I5_R-O8_R-O11"),
+        ],
+    )
+    def test_shipped_is_terminal(shop, event):
+        shop.place('O1', 'A', 2, PRICE)
+        shop.ship('O1')
+>       assert_rejected(shop, ValueError, getattr(shop, event), 'O1')
+
+tests\test_orders.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x000001928FEF3080>
+error = <class 'ValueError'>
+call = <bound method Bookstore.cancel of <bookstore.orders.Bookstore object at 0x000001928FEF3080>>
+args = ('O1',), kwargs = {}
+before = ({'A': 3}, {'O1': {'quantity': 2, 'sku': 'A', 'status': 'SHIPPED', 'total': 5000}})
+
+    def assert_rejected(store, error, call, *args, **kwargs):
+        """Call must raise `error` and leave stock and orders exactly as they were."""
+        before = snapshot(store)
+>       with pytest.raises(error):
+             ^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:39: Failed
+________________ test_cancelled_is_terminal[ST-I7_R-O8_R-O11] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001928FED2180>, event = 'ship'
+
+    @pytest.mark.parametrize(
+        "event",
+        [
+            pytest.param('ship', id="ST-I7_R-O8_R-O11"),
+            pytest.param('cancel', id="ST-I8_R-O10_R-O11"),
+        ],
+    )
+    def test_cancelled_is_terminal(shop, event):
+        shop.place('O1', 'A', 2, PRICE)
+>       shop.cancel('O1')
+
+tests\test_orders.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001928FED2180>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+________________ test_cancelled_is_terminal[ST-I8_R-O10_R-O11] ________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001928FED1B80>
+event = 'cancel'
+
+    @pytest.mark.parametrize(
+        "event",
+        [
+            pytest.param('ship', id="ST-I7_R-O8_R-O11"),
+            pytest.param('cancel', id="ST-I8_R-O10_R-O11"),
+        ],
+    )
+    def test_cancelled_is_terminal(shop, event):
+        shop.place('O1', 'A', 2, PRICE)
+>       shop.cancel('O1')
+
+tests\test_orders.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001928FED1B80>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+_________________ test_cancel_restores_only_its_own_quantity __________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001928FED25D0>
+
+    def test_cancel_restores_only_its_own_quantity(shop):
+        """ST-M1, R-O10: 5 - 3 - 1 + 3 = 4, not the initial 5."""
+        shop.place('O1', 'A', 3, PRICE)
+        shop.place('O2', 'A', 1, PRICE)
+>       shop.cancel('O1')
+
+tests\test_orders.py:317: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001928FED25D0>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+_________________________ test_ship_one_cancel_other __________________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001928FED2450>
+
+    def test_ship_one_cancel_other(shop):
+        """ST-M3, R-O9, R-O10"""
+        shop.place('O1', 'A', 2, PRICE)
+        shop.place('O2', 'A', 1, PRICE)
+        shop.ship('O1')
+>       shop.cancel('O2')
+
+tests\test_orders.py:338: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x000001928FED2450>
+order_id = 'O2'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+- generated xml file: C:\Users\BESIR_~1\AppData\Local\Temp\tmp39jcmok0\junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_duplicate_id_of_cancelled_order - ValueErro...
+FAILED tests/test_orders.py::test_cancel_placed_order_restores_stock - ValueE...
+FAILED tests/test_orders.py::test_shipped_is_terminal[ST-I5_R-O8_R-O11] - Fai...
+FAILED tests/test_orders.py::test_cancelled_is_terminal[ST-I7_R-O8_R-O11] - V...
+FAILED tests/test_orders.py::test_cancelled_is_terminal[ST-I8_R-O10_R-O11] - ...
+FAILED tests/test_orders.py::test_cancel_restores_only_its_own_quantity - Val...
+FAILED tests/test_orders.py::test_ship_one_cancel_other - ValueError: invalid...
+7 failed, 100 passed in 0.32s
