@@ -1,0 +1,32 @@
+M1  bookstore/pricing.py:4  (relational)
+  - if premium and subtotal >= 10000:
+  + if premium and subtotal > 10000:
+  probe:    discount_rate(10000, True, False)
+  original: returns 15
+  mutant:   returns 10
+  valid, not equivalent
+
+M2  bookstore/pricing.py:16  (relational)
+  - if subtotal >= 15000:
+  + if subtotal > 15000:
+  probe:    shipping_fee(15000, False, False)
+  original: returns 0
+  mutant:   returns 1000
+  valid, not equivalent
+
+M3  bookstore/pricing.py:19  (constant)
+  - return 500
+  + return 1000
+  probe:    shipping_fee(14999, True, False)
+  original: returns 500
+  mutant:   returns 1000
+  valid, not equivalent
+
+M4  bookstore/pricing.py:22  (constant)
+  - return 1000
+  + return 1500
+  probe:    shipping_fee(14999, False, False)
+  original: returns 1000
+  mutant:   returns 1500
+  valid, not equivalent
+

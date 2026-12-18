@@ -1,0 +1,38 @@
+[
+  {
+    "id": "M1",
+    "file": "bookstore/pricing.py",
+    "line": 4,
+    "operator": "relational",
+    "original": "    if premium and subtotal >= 10000:",
+    "mutated": "    if premium and subtotal > 10000:",
+    "probe": ["discount_rate", 10000, true, false]
+  },
+  {
+    "id": "M2",
+    "file": "bookstore/pricing.py",
+    "line": 16,
+    "operator": "relational",
+    "original": "    if subtotal >= 15000:",
+    "mutated": "    if subtotal > 15000:",
+    "probe": ["shipping_fee", 15000, false, false]
+  },
+  {
+    "id": "M3",
+    "file": "bookstore/pricing.py",
+    "line": 19,
+    "operator": "constant",
+    "original": "        return 500",
+    "mutated": "        return 1000",
+    "probe": ["shipping_fee", 14999, true, false]
+  },
+  {
+    "id": "M4",
+    "file": "bookstore/pricing.py",
+    "line": 22,
+    "operator": "constant",
+    "original": "    return 1000",
+    "mutated": "    return 1500",
+    "probe": ["shipping_fee", 14999, false, false]
+  }
+]
