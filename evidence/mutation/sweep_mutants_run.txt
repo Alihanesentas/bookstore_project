@@ -1,0 +1,2 @@
+commit a7c062d; generated mutants: 71; killed: 70; survived: 1; invalid/timeout: 0
+SURVIVED  bookstore/orders.py:20 | return total  ->  return None

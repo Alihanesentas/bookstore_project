@@ -1,0 +1,585 @@
+# M4 vs extended suite: pytest -q -rf -p no:cacheprovider --junitxml=C:\Users\BESIR_~1\AppData\Local\Temp\tmpu0kmn1f4\junit.xml tests
+# bookstore/pricing.py:22
+# - return 1000
+# + return 1500
+FFFFFF.......FF...F.FF.F...F...........................FF.......F....... [ 67%]
+F.....F.....................F....F.                                      [100%]
+================================== FAILURES ===================================
+________________ test_place_valid_boundaries[BV-Q3_R-O3_R-O7] _________________
+
+stock = 5, quantity = 1, unit_price = 2000, expected_total = 3000
+stock_after = 4
+
+    @pytest.mark.parametrize(
+        "stock, quantity, unit_price, expected_total, stock_after",
+        [
+            pytest.param(5, 1, PRICE, 3_000, 4, id="BV-Q3_R-O3_R-O7"),
+            pytest.param(5, 4, PRICE, 9_000, 1, id="BV-Q4_R-O5_R-O7"),
+            pytest.param(5, 5, PRICE, 11_000, 0, id="BV-Q5_R-O5_R-O7"),
+            pytest.param(5, 1, 1, 1_001, 4, id="BV-U3_R-O4_R-O7"),
+            pytest.param(1, 1, PRICE, 3_000, 0, id="BV-K2_R-O5_R-O7"),
+            pytest.param(2, 1, PRICE, 3_000, 1, id="BV-K3_R-O5_R-O7"),
+        ],
+    )
+    def test_place_valid_boundaries(stock, quantity, unit_price, expected_total, stock_after):
+        store = Bookstore({'A': stock})
+        store.place('O1', 'A', quantity, unit_price)
+>       assert_placed(store, 'O1', expected_total, stock_after)
+
+tests\test_orders.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E7F950>
+order_id = 'O1', total = 3000, stock_after = 4, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 3500 == 3000
+
+tests\test_orders.py:47: AssertionError
+________________ test_place_valid_boundaries[BV-Q4_R-O5_R-O7] _________________
+
+stock = 5, quantity = 4, unit_price = 2000, expected_total = 9000
+stock_after = 1
+
+    @pytest.mark.parametrize(
+        "stock, quantity, unit_price, expected_total, stock_after",
+        [
+            pytest.param(5, 1, PRICE, 3_000, 4, id="BV-Q3_R-O3_R-O7"),
+            pytest.param(5, 4, PRICE, 9_000, 1, id="BV-Q4_R-O5_R-O7"),
+            pytest.param(5, 5, PRICE, 11_000, 0, id="BV-Q5_R-O5_R-O7"),
+            pytest.param(5, 1, 1, 1_001, 4, id="BV-U3_R-O4_R-O7"),
+            pytest.param(1, 1, PRICE, 3_000, 0, id="BV-K2_R-O5_R-O7"),
+            pytest.param(2, 1, PRICE, 3_000, 1, id="BV-K3_R-O5_R-O7"),
+        ],
+    )
+    def test_place_valid_boundaries(stock, quantity, unit_price, expected_total, stock_after):
+        store = Bookstore({'A': stock})
+        store.place('O1', 'A', quantity, unit_price)
+>       assert_placed(store, 'O1', expected_total, stock_after)
+
+tests\test_orders.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E715B0>
+order_id = 'O1', total = 9000, stock_after = 1, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 9500 == 9000
+
+tests\test_orders.py:47: AssertionError
+________________ test_place_valid_boundaries[BV-Q5_R-O5_R-O7] _________________
+
+stock = 5, quantity = 5, unit_price = 2000, expected_total = 11000
+stock_after = 0
+
+    @pytest.mark.parametrize(
+        "stock, quantity, unit_price, expected_total, stock_after",
+        [
+            pytest.param(5, 1, PRICE, 3_000, 4, id="BV-Q3_R-O3_R-O7"),
+            pytest.param(5, 4, PRICE, 9_000, 1, id="BV-Q4_R-O5_R-O7"),
+            pytest.param(5, 5, PRICE, 11_000, 0, id="BV-Q5_R-O5_R-O7"),
+            pytest.param(5, 1, 1, 1_001, 4, id="BV-U3_R-O4_R-O7"),
+            pytest.param(1, 1, PRICE, 3_000, 0, id="BV-K2_R-O5_R-O7"),
+            pytest.param(2, 1, PRICE, 3_000, 1, id="BV-K3_R-O5_R-O7"),
+        ],
+    )
+    def test_place_valid_boundaries(stock, quantity, unit_price, expected_total, stock_after):
+        store = Bookstore({'A': stock})
+        store.place('O1', 'A', quantity, unit_price)
+>       assert_placed(store, 'O1', expected_total, stock_after)
+
+tests\test_orders.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E70290>
+order_id = 'O1', total = 11000, stock_after = 0, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 11500 == 11000
+
+tests\test_orders.py:47: AssertionError
+________________ test_place_valid_boundaries[BV-U3_R-O4_R-O7] _________________
+
+stock = 5, quantity = 1, unit_price = 1, expected_total = 1001, stock_after = 4
+
+    @pytest.mark.parametrize(
+        "stock, quantity, unit_price, expected_total, stock_after",
+        [
+            pytest.param(5, 1, PRICE, 3_000, 4, id="BV-Q3_R-O3_R-O7"),
+            pytest.param(5, 4, PRICE, 9_000, 1, id="BV-Q4_R-O5_R-O7"),
+            pytest.param(5, 5, PRICE, 11_000, 0, id="BV-Q5_R-O5_R-O7"),
+            pytest.param(5, 1, 1, 1_001, 4, id="BV-U3_R-O4_R-O7"),
+            pytest.param(1, 1, PRICE, 3_000, 0, id="BV-K2_R-O5_R-O7"),
+            pytest.param(2, 1, PRICE, 3_000, 1, id="BV-K3_R-O5_R-O7"),
+        ],
+    )
+    def test_place_valid_boundaries(stock, quantity, unit_price, expected_total, stock_after):
+        store = Bookstore({'A': stock})
+        store.place('O1', 'A', quantity, unit_price)
+>       assert_placed(store, 'O1', expected_total, stock_after)
+
+tests\test_orders.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E711F0>
+order_id = 'O1', total = 1001, stock_after = 4, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 1501 == 1001
+
+tests\test_orders.py:47: AssertionError
+________________ test_place_valid_boundaries[BV-K2_R-O5_R-O7] _________________
+
+stock = 1, quantity = 1, unit_price = 2000, expected_total = 3000
+stock_after = 0
+
+    @pytest.mark.parametrize(
+        "stock, quantity, unit_price, expected_total, stock_after",
+        [
+            pytest.param(5, 1, PRICE, 3_000, 4, id="BV-Q3_R-O3_R-O7"),
+            pytest.param(5, 4, PRICE, 9_000, 1, id="BV-Q4_R-O5_R-O7"),
+            pytest.param(5, 5, PRICE, 11_000, 0, id="BV-Q5_R-O5_R-O7"),
+            pytest.param(5, 1, 1, 1_001, 4, id="BV-U3_R-O4_R-O7"),
+            pytest.param(1, 1, PRICE, 3_000, 0, id="BV-K2_R-O5_R-O7"),
+            pytest.param(2, 1, PRICE, 3_000, 1, id="BV-K3_R-O5_R-O7"),
+        ],
+    )
+    def test_place_valid_boundaries(stock, quantity, unit_price, expected_total, stock_after):
+        store = Bookstore({'A': stock})
+        store.place('O1', 'A', quantity, unit_price)
+>       assert_placed(store, 'O1', expected_total, stock_after)
+
+tests\test_orders.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E71EB0>
+order_id = 'O1', total = 3000, stock_after = 0, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 3500 == 3000
+
+tests\test_orders.py:47: AssertionError
+________________ test_place_valid_boundaries[BV-K3_R-O5_R-O7] _________________
+
+stock = 2, quantity = 1, unit_price = 2000, expected_total = 3000
+stock_after = 1
+
+    @pytest.mark.parametrize(
+        "stock, quantity, unit_price, expected_total, stock_after",
+        [
+            pytest.param(5, 1, PRICE, 3_000, 4, id="BV-Q3_R-O3_R-O7"),
+            pytest.param(5, 4, PRICE, 9_000, 1, id="BV-Q4_R-O5_R-O7"),
+            pytest.param(5, 5, PRICE, 11_000, 0, id="BV-Q5_R-O5_R-O7"),
+            pytest.param(5, 1, 1, 1_001, 4, id="BV-U3_R-O4_R-O7"),
+            pytest.param(1, 1, PRICE, 3_000, 0, id="BV-K2_R-O5_R-O7"),
+            pytest.param(2, 1, PRICE, 3_000, 1, id="BV-K3_R-O5_R-O7"),
+        ],
+    )
+    def test_place_valid_boundaries(stock, quantity, unit_price, expected_total, stock_after):
+        store = Bookstore({'A': stock})
+        store.place('O1', 'A', quantity, unit_price)
+>       assert_placed(store, 'O1', expected_total, stock_after)
+
+tests\test_orders.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E72F00>
+order_id = 'O1', total = 3000, stock_after = 1, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 3500 == 3000
+
+tests\test_orders.py:47: AssertionError
+__________ test_second_order_within_remaining_stock[BV-K4_R-O5_R-O7] __________
+
+shop = <bookstore.orders.Bookstore object at 0x0000025707E53F50>
+second_quantity = 1, expected_total = 3000, stock_after = 1
+
+    @pytest.mark.parametrize(
+        "second_quantity, expected_total, stock_after",
+        [
+            pytest.param(1, 3_000, 1, id="BV-K4_R-O5_R-O7"),
+            pytest.param(2, 5_000, 0, id="BV-K5_R-O5_R-O7"),
+        ],
+    )
+    def test_second_order_within_remaining_stock(shop, second_quantity, expected_total,
+                                                 stock_after):
+        shop.place('O1', 'A', 3, PRICE)
+        shop.place('O2', 'A', second_quantity, PRICE)
+>       assert_placed(shop, 'O2', expected_total, stock_after)
+
+tests\test_orders.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E53F50>
+order_id = 'O2', total = 3000, stock_after = 1, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 3500 == 3000
+
+tests\test_orders.py:47: AssertionError
+__________ test_second_order_within_remaining_stock[BV-K5_R-O5_R-O7] __________
+
+shop = <bookstore.orders.Bookstore object at 0x0000025707E52840>
+second_quantity = 2, expected_total = 5000, stock_after = 0
+
+    @pytest.mark.parametrize(
+        "second_quantity, expected_total, stock_after",
+        [
+            pytest.param(1, 3_000, 1, id="BV-K4_R-O5_R-O7"),
+            pytest.param(2, 5_000, 0, id="BV-K5_R-O5_R-O7"),
+        ],
+    )
+    def test_second_order_within_remaining_stock(shop, second_quantity, expected_total,
+                                                 stock_after):
+        shop.place('O1', 'A', 3, PRICE)
+        shop.place('O2', 'A', second_quantity, PRICE)
+>       assert_placed(shop, 'O2', expected_total, stock_after)
+
+tests\test_orders.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E52840>
+order_id = 'O2', total = 5000, stock_after = 0, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 5500 == 5000
+
+tests\test_orders.py:47: AssertionError
+_____________ test_duplicate_id_different_data_keeps_first_order ______________
+
+shop = <bookstore.orders.Bookstore object at 0x0000025707E73410>
+
+    def test_duplicate_id_different_data_keeps_first_order(shop):
+        """EP-I0b, R-O1, R-O6"""
+        shop.place('O1', 'A', 1, PRICE)
+        assert_rejected(shop, ValueError, shop.place, 'O1', 'A', 2, PRICE)
+        assert shop.stock['A'] == 4
+>       assert_placed(shop, 'O1', 3_000, 4)
+
+tests\test_orders.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E73410>
+order_id = 'O1', total = 3000, stock_after = 4, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 3500 == 3000
+
+tests\test_orders.py:47: AssertionError
+___________________ test_id_of_rejected_order_is_still_free ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000025707E713D0>
+
+    def test_id_of_rejected_order_is_still_free(shop):
+        """EP-I1b, R-O6, R-O7"""
+        with pytest.raises(ValueError):
+            shop.place('O1', 'A', 0, PRICE)
+        shop.place('O1', 'A', 1, PRICE)
+>       assert_placed(shop, 'O1', 3_000, 4)
+
+tests\test_orders.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E713D0>
+order_id = 'O1', total = 3000, stock_after = 4, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 3500 == 3000
+
+tests\test_orders.py:47: AssertionError
+_____________________ test_order_changes_only_its_own_sku _____________________
+
+    def test_order_changes_only_its_own_sku():
+        """EP-A1a, R-O2, R-O7"""
+        store = Bookstore({'A': 5, 'B': 3})
+        store.place('O1', 'A', 1, PRICE)
+        assert store.stock == {'A': 4, 'B': 3}
+>       assert_placed(store, 'O1', 3_000, 4)
+
+tests\test_orders.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E714C0>
+order_id = 'O1', total = 3000, stock_after = 4, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 3500 == 3000
+
+tests\test_orders.py:47: AssertionError
+_________________ test_place_representative_valid[EP-4_R-O7] __________________
+
+quantity = 3, unit_price = 2000, premium = False, coupon = False
+express = False, expected_total = 7000, stock_after = 7
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total, stock_after",
+        [
+            pytest.param(3, PRICE, False, False, False, 7_000, 7, id="EP-4_R-O7"),
+            pytest.param(3, PRICE, False, True, True, 7_200, 7, id="EP-5_R-O7"),
+            pytest.param(2, 6_000, True, False, False, 10_700, 8, id="EP-6_R-O7"),
+            pytest.param(4, 5_000, False, False, False, 20_000, 6, id="EP-7_R-O7"),
+            # coupon and express separately: EP-5 alone cannot detect swapped flags
+            pytest.param(3, PRICE, False, True, False, 6_700, 7, id="EP-8_R-O7"),
+            pytest.param(3, PRICE, False, False, True, 7_500, 7, id="EP-9_R-O7"),
+        ],
+    )
+    def test_place_representative_valid(quantity, unit_price, premium, coupon, express,
+                                        expected_total, stock_after):
+        store = Bookstore({'A': 10})
+        store.place('O1', 'A', quantity, unit_price, premium=premium, coupon=coupon,
+                    express=express)
+>       assert_placed(store, 'O1', expected_total, stock_after)
+
+tests\test_orders.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E53890>
+order_id = 'O1', total = 7000, stock_after = 7, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 7500 == 7000
+
+tests\test_orders.py:47: AssertionError
+_________________ test_place_representative_valid[EP-8_R-O7] __________________
+
+quantity = 3, unit_price = 2000, premium = False, coupon = True, express = False
+expected_total = 6700, stock_after = 7
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total, stock_after",
+        [
+            pytest.param(3, PRICE, False, False, False, 7_000, 7, id="EP-4_R-O7"),
+            pytest.param(3, PRICE, False, True, True, 7_200, 7, id="EP-5_R-O7"),
+            pytest.param(2, 6_000, True, False, False, 10_700, 8, id="EP-6_R-O7"),
+            pytest.param(4, 5_000, False, False, False, 20_000, 6, id="EP-7_R-O7"),
+            # coupon and express separately: EP-5 alone cannot detect swapped flags
+            pytest.param(3, PRICE, False, True, False, 6_700, 7, id="EP-8_R-O7"),
+            pytest.param(3, PRICE, False, False, True, 7_500, 7, id="EP-9_R-O7"),
+        ],
+    )
+    def test_place_representative_valid(quantity, unit_price, premium, coupon, express,
+                                        expected_total, stock_after):
+        store = Bookstore({'A': 10})
+        store.place('O1', 'A', quantity, unit_price, premium=premium, coupon=coupon,
+                    express=express)
+>       assert_placed(store, 'O1', expected_total, stock_after)
+
+tests\test_orders.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000025707E50F80>
+order_id = 'O1', total = 6700, stock_after = 7, sku = 'A'
+
+    def assert_placed(store, order_id, total, stock_after, sku='A'):
+        """R-O7: stock decreased, total stored, status PLACED."""
+        assert store.stock[sku] == stock_after
+>       assert store.orders[order_id]['total'] == total
+E       assert 7200 == 6700
+
+tests\test_orders.py:47: AssertionError
+________________ test_shipping_fee_boundaries[BV-S2_R-P1_R-P5] ________________
+
+subtotal = 0, premium = False, express = False, expected = 1000
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, express, expected",
+        [
+            pytest.param(0, False, False, 1_000, id="BV-S2_R-P1_R-P5"),
+            pytest.param(14_999, False, False, 1_000, id="BV-S3_R-P5"),
+            pytest.param(15_000, False, False, 0, id="BV-S4_R-P4"),
+            pytest.param(15_001, False, False, 0, id="BV-S5_R-P4"),
+            pytest.param(14_999, True, False, 500, id="BV-S6_R-P5"),
+            pytest.param(15_000, True, False, 0, id="BV-S7_R-P4"),
+            pytest.param(14_999, False, True, 1_500, id="BV-S8_R-P5"),
+            pytest.param(15_000, False, True, 0, id="BV-S9_R-P4"),
+        ],
+    )
+    def test_shipping_fee_boundaries(subtotal, premium, express, expected):
+>       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 1500 == 1000
+E        +  where 1500 = shipping_fee(0, False, False)
+
+tests\test_pricing.py:67: AssertionError
+__________________ test_shipping_fee_boundaries[BV-S3_R-P5] ___________________
+
+subtotal = 14999, premium = False, express = False, expected = 1000
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, express, expected",
+        [
+            pytest.param(0, False, False, 1_000, id="BV-S2_R-P1_R-P5"),
+            pytest.param(14_999, False, False, 1_000, id="BV-S3_R-P5"),
+            pytest.param(15_000, False, False, 0, id="BV-S4_R-P4"),
+            pytest.param(15_001, False, False, 0, id="BV-S5_R-P4"),
+            pytest.param(14_999, True, False, 500, id="BV-S6_R-P5"),
+            pytest.param(15_000, True, False, 0, id="BV-S7_R-P4"),
+            pytest.param(14_999, False, True, 1_500, id="BV-S8_R-P5"),
+            pytest.param(15_000, False, True, 0, id="BV-S9_R-P4"),
+        ],
+    )
+    def test_shipping_fee_boundaries(subtotal, premium, express, expected):
+>       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 1500 == 1000
+E        +  where 1500 = shipping_fee(14999, False, False)
+
+tests\test_pricing.py:67: AssertionError
+________________ test_order_total_boundaries[BV-T2_R-P1_R-P6] _________________
+
+subtotal = 0, premium = False, coupon = False, express = False, expected = 1000
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T2_R-P1_R-P6"),
+            pytest.param(0, True, False, False, 500, id="BV-T3_R-P1_R-P6"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T4_R-P6_round-down"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T5_R-P2_R-P6"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T6_R-P6_round-down"),
+            pytest.param(14_999, False, True, True, 15_750, id="BV-T7_R-P5_R-P6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T8_R-P4_R-P7"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T9_R-P4_R-P7"),
+            pytest.param(19, False, True, False, 1_019, id="BV-T10_R-P6_sub-cent"),
+        ],
+    )
+    def test_order_total_boundaries(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 1500 == 1000
+E        +  where 1500 = order_total(0, False, False, False)
+
+tests\test_pricing.py:96: AssertionError
+______________ test_order_total_boundaries[BV-T10_R-P6_sub-cent] ______________
+
+subtotal = 19, premium = False, coupon = True, express = False, expected = 1019
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T2_R-P1_R-P6"),
+            pytest.param(0, True, False, False, 500, id="BV-T3_R-P1_R-P6"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T4_R-P6_round-down"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T5_R-P2_R-P6"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T6_R-P6_round-down"),
+            pytest.param(14_999, False, True, True, 15_750, id="BV-T7_R-P5_R-P6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T8_R-P4_R-P7"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T9_R-P4_R-P7"),
+            pytest.param(19, False, True, False, 1_019, id="BV-T10_R-P6_sub-cent"),
+        ],
+    )
+    def test_order_total_boundaries(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 1519 == 1019
+E        +  where 1519 = order_total(19, False, True, False)
+
+tests\test_pricing.py:96: AssertionError
+_____________ test_representative_partition_values[EP-5_S2_R-P5] ______________
+
+func = <function shipping_fee at 0x0000025707DE3BA0>
+args = (12000, False, False), expected = 1000
+
+    @pytest.mark.parametrize(
+        "func, args, expected",
+        [
+            pytest.param(discount_rate, (5_000, True, False), 10, id="EP-3_S1_R-P2"),
+            pytest.param(discount_rate, (12_000, True, False), 15, id="EP-4_S2_R-P2"),
+            pytest.param(shipping_fee, (12_000, False, False), 1_000, id="EP-5_S2_R-P5"),
+            pytest.param(shipping_fee, (20_000, True, True), 0, id="EP-6_S3_R-P4"),
+            pytest.param(order_total, (20_000, False, False, False), 20_000, id="EP-7_S3_R-P6"),
+        ],
+    )
+    def test_representative_partition_values(func, args, expected):
+>       assert func(*args) == expected
+E       assert 1500 == 1000
+E        +  where 1500 = <function shipping_fee at 0x0000025707DE3BA0>(*(12000, False, False))
+
+tests\test_pricing.py:132: AssertionError
+_________________ test_shipping_decision_table[SC8/SR4_R-P5] __________________
+
+subtotal = 14999, premium = False, express = False, expected = 1000
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, express, expected",
+        [
+            pytest.param(15_000, True, True, 0, id="SC1/SR1_R-P4"),
+            pytest.param(15_000, True, False, 0, id="SC2/SR1_R-P4"),
+            pytest.param(15_000, False, True, 0, id="SC3/SR1_R-P4"),
+            pytest.param(15_000, False, False, 0, id="SC4/SR1_R-P4"),
+            pytest.param(14_999, True, True, 500, id="SC5/SR2_R-P5"),
+            pytest.param(14_999, True, False, 500, id="SC6/SR2_R-P5"),
+            pytest.param(14_999, False, True, 1_500, id="SC7/SR3_R-P5"),
+            pytest.param(14_999, False, False, 1_000, id="SC8/SR4_R-P5"),
+        ],
+    )
+    def test_shipping_decision_table(subtotal, premium, express, expected):
+>       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 1500 == 1000
+E        +  where 1500 = shipping_fee(14999, False, False)
+
+tests\test_pricing.py:183: AssertionError
+___________________________ test_standard_shipping ____________________________
+
+    def test_standard_shipping():
+>       assert shipping_fee(5000, False, False) == 1000
+E       assert 1500 == 1000
+E        +  where 1500 = shipping_fee(5000, False, False)
+
+tests\test_starter.py:6: AssertionError
+- generated xml file: C:\Users\BESIR_~1\AppData\Local\Temp\tmpu0kmn1f4\junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-Q3_R-O3_R-O7] - a...
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-Q4_R-O5_R-O7] - a...
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-Q5_R-O5_R-O7] - a...
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-U3_R-O4_R-O7] - a...
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-K2_R-O5_R-O7] - a...
+FAILED tests/test_orders.py::test_place_valid_boundaries[BV-K3_R-O5_R-O7] - a...
+FAILED tests/test_orders.py::test_second_order_within_remaining_stock[BV-K4_R-O5_R-O7]
+FAILED tests/test_orders.py::test_second_order_within_remaining_stock[BV-K5_R-O5_R-O7]
+FAILED tests/test_orders.py::test_duplicate_id_different_data_keeps_first_order
+FAILED tests/test_orders.py::test_id_of_rejected_order_is_still_free - assert...
+FAILED tests/test_orders.py::test_order_changes_only_its_own_sku - assert 350...
+FAILED tests/test_orders.py::test_place_representative_valid[EP-4_R-O7] - ass...
+FAILED tests/test_orders.py::test_place_representative_valid[EP-8_R-O7] - ass...
+FAILED tests/test_pricing.py::test_shipping_fee_boundaries[BV-S2_R-P1_R-P5]
+FAILED tests/test_pricing.py::test_shipping_fee_boundaries[BV-S3_R-P5] - asse...
+FAILED tests/test_pricing.py::test_order_total_boundaries[BV-T2_R-P1_R-P6] - ...
+FAILED tests/test_pricing.py::test_order_total_boundaries[BV-T10_R-P6_sub-cent]
+FAILED tests/test_pricing.py::test_representative_partition_values[EP-5_S2_R-P5]
+FAILED tests/test_pricing.py::test_shipping_decision_table[SC8/SR4_R-P5] - as...
+FAILED tests/test_starter.py::test_standard_shipping - assert 1500 == 1000
+20 failed, 87 passed in 0.86s

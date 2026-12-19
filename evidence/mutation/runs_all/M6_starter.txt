@@ -1,0 +1,7 @@
+# M6 vs starter suite: pytest -q -rf -p no:cacheprovider --junitxml=C:\Users\BESIR_~1\AppData\Local\Temp\tmpwx6grkr7\junit.xml tests/test_starter.py
+# bookstore/orders.py:30
+# - if order['status'] != 'PLACED':
+# + if order['status'] == 'PLACED':
+..                                                                       [100%]
+- generated xml file: C:\Users\BESIR_~1\AppData\Local\Temp\tmpwx6grkr7\junit.xml -
+2 passed in 0.13s

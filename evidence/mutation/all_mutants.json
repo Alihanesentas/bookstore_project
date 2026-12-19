@@ -1,0 +1,66 @@
+[
+  {
+    "id": "M1",
+    "file": "bookstore/pricing.py",
+    "line": 4,
+    "operator": "relational",
+    "original": "    if premium and subtotal >= 10000:",
+    "mutated": "    if premium and subtotal > 10000:"
+  },
+  {
+    "id": "M2",
+    "file": "bookstore/pricing.py",
+    "line": 16,
+    "operator": "relational",
+    "original": "    if subtotal >= 15000:",
+    "mutated": "    if subtotal > 15000:"
+  },
+  {
+    "id": "M3",
+    "file": "bookstore/pricing.py",
+    "line": 19,
+    "operator": "constant",
+    "original": "        return 500",
+    "mutated": "        return 1000"
+  },
+  {
+    "id": "M4",
+    "file": "bookstore/pricing.py",
+    "line": 22,
+    "operator": "constant",
+    "original": "    return 1000",
+    "mutated": "    return 1500"
+  },
+  {
+    "id": "M5",
+    "file": "bookstore/orders.py",
+    "line": 14,
+    "operator": "relational",
+    "original": "        if quantity > self.stock[sku]:",
+    "mutated": "        if quantity >= self.stock[sku]:"
+  },
+  {
+    "id": "M6",
+    "file": "bookstore/orders.py",
+    "line": 30,
+    "operator": "relational",
+    "original": "        if order['status'] != 'PLACED':",
+    "mutated": "        if order['status'] == 'PLACED':"
+  },
+  {
+    "id": "M7",
+    "file": "bookstore/orders.py",
+    "line": 12,
+    "operator": "Boolean",
+    "original": "        if sku not in self.stock or quantity <= 0 or unit_price <= 0:",
+    "mutated": "        if sku not in self.stock and quantity <= 0 or unit_price <= 0:"
+  },
+  {
+    "id": "M8",
+    "file": "bookstore/orders.py",
+    "line": 12,
+    "operator": "Boolean",
+    "original": "        if sku not in self.stock or quantity <= 0 or unit_price <= 0:",
+    "mutated": "        if sku not in self.stock or quantity <= 0 and unit_price <= 0:"
+  }
+]

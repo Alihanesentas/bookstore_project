@@ -1,0 +1,100 @@
+# M7 vs extended suite: pytest -q -rf -p no:cacheprovider --junitxml=C:\Users\BESIR_~1\AppData\Local\Temp\tmp1k0zs2ht\junit.xml tests
+# bookstore/orders.py:12
+# - if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+# + if sku not in self.stock and quantity <= 0 or unit_price <= 0:
+.......F............F.F.......................F......................... [ 67%]
+...................................                                      [100%]
+================================== FAILURES ===================================
+_______________ test_place_invalid_boundaries[BV-Q2_R-O3_R-O6] ________________
+
+stock = 5, quantity = 0, unit_price = 2000
+
+    @pytest.mark.parametrize(
+        "stock, quantity, unit_price",
+        [
+            pytest.param(5, -1, PRICE, id="BV-Q1_R-O3_R-O6"),
+            pytest.param(5, 0, PRICE, id="BV-Q2_R-O3_R-O6"),
+            pytest.param(5, 6, PRICE, id="BV-Q6_R-O5_R-O6"),
+            pytest.param(5, 1, -1, id="BV-U1_R-O4_R-O6"),
+            pytest.param(5, 1, 0, id="BV-U2_R-O4_R-O6"),
+            pytest.param(5, -1, -1, id="BV-U4_R-O3_R-O4_R-O6"),
+            pytest.param(0, 1, PRICE, id="BV-K1_R-O5_R-O6"),
+        ],
+    )
+    def test_place_invalid_boundaries(stock, quantity, unit_price):
+        store = Bookstore({'A': stock})
+>       assert_rejected(store, ValueError, store.place, 'O1', 'A', quantity, unit_price)
+
+tests\test_orders.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <bookstore.orders.Bookstore object at 0x0000027005152000>
+error = <class 'ValueError'>
+call = <bound method Bookstore.place of <bookstore.orders.Bookstore object at 0x0000027005152000>>
+args = ('O1', 'A', 0, 2000), kwargs = {}, before = ({'A': 5}, {})
+
+    def assert_rejected(store, error, call, *args, **kwargs):
+        """Call must raise `error` and leave stock and orders exactly as they were."""
+        before = snapshot(store)
+>       with pytest.raises(error):
+             ^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:39: Failed
+___________________ test_id_of_rejected_order_is_still_free ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000027005151070>
+
+    def test_id_of_rejected_order_is_still_free(shop):
+        """EP-I1b, R-O6, R-O7"""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:157: Failed
+_____________________ test_unknown_sku_raises_value_error _____________________
+
+    def test_unknown_sku_raises_value_error():
+        """EP-A0a, R-O2, R-O6: ValueError, not KeyError; Z is not added."""
+        store = Bookstore({'A': 5, 'B': 3})
+>       assert_rejected(store, ValueError, store.place, 'O1', 'Z', 1, PRICE)
+
+tests\test_orders.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_orders.py:40: in assert_rejected
+    call(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000027005151BE0>
+order_id = 'O1', sku = 'Z', quantity = 1, unit_price = 2000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock and quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+>       if quantity > self.stock[sku]:
+                      ^^^^^^^^^^^^^^^
+E       KeyError: 'Z'
+
+bookstore\orders.py:14: KeyError
+___________________ test_rejected_order_is_unknown_for_ship ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000027005142300>
+
+    def test_rejected_order_is_unknown_for_ship(shop):
+        """ST-M4, R-O6, R-O12"""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:346: Failed
+- generated xml file: C:\Users\BESIR_~1\AppData\Local\Temp\tmp1k0zs2ht\junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_place_invalid_boundaries[BV-Q2_R-O3_R-O6]
+FAILED tests/test_orders.py::test_id_of_rejected_order_is_still_free - Failed...
+FAILED tests/test_orders.py::test_unknown_sku_raises_value_error - KeyError: 'Z'
+FAILED tests/test_orders.py::test_rejected_order_is_unknown_for_ship - Failed...
+4 failed, 103 passed in 0.68s

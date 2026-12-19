@@ -1,0 +1,7 @@
+# M8 vs starter suite: pytest -q -rf -p no:cacheprovider --junitxml=C:\Users\BESIR_~1\AppData\Local\Temp\tmp0j0p7kcc\junit.xml tests/test_starter.py
+# bookstore/orders.py:12
+# - if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+# + if sku not in self.stock or quantity <= 0 and unit_price <= 0:
+..                                                                       [100%]
+- generated xml file: C:\Users\BESIR_~1\AppData\Local\Temp\tmp0j0p7kcc\junit.xml -
+2 passed in 0.15s
