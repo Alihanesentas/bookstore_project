@@ -1,0 +1,29 @@
+
+X main Bookstore tests · 51816689452
+Triggered via push less than a minute ago
+
+JOBS
+X test in 6s (ID 160193926641)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run python -m pip install -r requirements.txt
+  X Run python -m pytest -v --cov=bookstore --cov-branch --cov-report=term-missing --cov-report=xml
+  ✓ Run actions/upload-artifact@v4
+  - Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+test: .github#2
+
+X Process completed with exit code 1.
+test: .github#195
+
+
+ARTIFACTS
+coverage
+
+To see what failed, try: gh run view 51816689452 --log-failed
+View this run on GitHub: https://github.com/Alihanesentas/bookstore_project/actions/runs/51816689452
