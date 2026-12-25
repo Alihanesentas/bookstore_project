@@ -24,4 +24,4 @@ def shipping_fee(subtotal, premium, express):
 
 def order_total(subtotal, premium, coupon, express):
     discount = subtotal * discount_rate(subtotal, premium, coupon) // 100
-    return subtotal - discount + shipping_fee(subtotal - discount, premium, express)
+    return subtotal - discount + shipping_fee(subtotal, premium, express)
