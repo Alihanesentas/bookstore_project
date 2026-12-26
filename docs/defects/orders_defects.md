@@ -14,7 +14,7 @@ Each defect is corrected in its own commit. Results after each fix are recorded 
 | Field | Value |
 |---|---|
 | Requirement | R-O5: "A new order requires … sufficient stock. Ordering exactly the available stock is permitted." Also R-O7 (a successful order decreases stock, stores the total, enters PLACED). |
-| Location | `bookstore/orders.py`, `Bookstore.place`, line 13 |
+| Location | `bookstore/orders.py`, `Bookstore.place`, line 14 |
 | Severity | Major. The last units of every SKU can never be sold; a SKU with stock 1 cannot be ordered at all. |
 | Reproducing tests | `tests/test_orders.py::test_place_valid_boundaries[BV-Q5_R-O5_R-O7]`<br>`tests/test_orders.py::test_place_valid_boundaries[BV-K2_R-O5_R-O7]`<br>`tests/test_orders.py::test_second_order_within_remaining_stock[BV-K5_R-O5_R-O7]` |
 | Steps (BV-Q5) | `shop = Bookstore({'A': 5})`<br>`shop.place('O1', 'A', 5, 2000)` |
@@ -30,7 +30,7 @@ Each defect is corrected in its own commit. Results after each fix are recorded 
 | Field | Value |
 |---|---|
 | Requirement | R-O8: "Only PLACED orders can be shipped or cancelled." R-O11: "SHIPPED and CANCELLED are terminal states. Invalid transitions raise ValueError and must not change state or inventory." |
-| Location | `bookstore/orders.py`, `Bookstore.cancel`, line 29 |
+| Location | `bookstore/orders.py`, `Bookstore.cancel`, line 30 |
 | Severity | Critical. Goods that have already left the store are returned to stock, so the inventory reports units that do not exist, and the order record changes from SHIPPED to CANCELLED. |
 | Reproducing test | `tests/test_orders.py::test_shipped_is_terminal[ST-I5_R-O8_R-O11]` |
 | Steps | `shop = Bookstore({'A': 5})`<br>`shop.place('O1', 'A', 2, 2000)` → stock 3<br>`shop.ship('O1')` → SHIPPED, stock 3<br>`shop.cancel('O1')` |
@@ -38,7 +38,7 @@ Each defect is corrected in its own commit. Results after each fix are recorded 
 | Actual | No exception; status becomes CANCELLED and stock becomes 5. |
 | Related cases that pass | ship on SHIPPED (ST-I4), ship on CANCELLED (ST-I7), cancel on CANCELLED (ST-I8). `ship` already uses the correct guard. |
 | Cause | Wrong guard condition: `if order['status'] == 'CANCELLED'` rejects only CANCELLED, so SHIPPED is let through. The requirement is a whitelist (only PLACED), not a blacklist. |
-| Proposed correction | `if order['status'] != 'PLACED':` – the same guard as in `ship` (line 23). |
+| Proposed correction | `if order['status'] != 'PLACED':` – the same guard as in `ship` (line 24). |
 | Fix commit | "Fix D-O2: reject cancelling orders that are not PLACED" |
 
 ## Not changed

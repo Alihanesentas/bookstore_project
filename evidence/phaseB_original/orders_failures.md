@@ -48,7 +48,7 @@ after the failing call were read from the original code by repeating the test st
   is accepted and one more (BV-Q6 6 of 5, BV-K6 3 of 2) is rejected as expected.
 - R-O5 says "Ordering exactly the available stock is permitted". The original code rejects
   it, which points to `quantity >= self.stock[sku]` in `place` (`bookstore/orders.py`,
-  line 13) where the requirement needs `quantity > self.stock[sku]`.
+  line 14) where the requirement needs `quantity > self.stock[sku]`.
 - The rejected orders do not change stock or orders, so R-O6 is not violated; only the
   boundary is wrong.
 
@@ -58,8 +58,8 @@ after the failing call were read from the original code by repeating the test st
   original code accepts `cancel` on a SHIPPED order, changes its status to CANCELLED and
   returns its quantity to stock (3 → 5), although the goods were already shipped.
 - This points to `if order['status'] == 'CANCELLED'` in `cancel` (`bookstore/orders.py`,
-  line 29), which rejects only CANCELLED orders. `ship` uses the correct check
-  `order['status'] != 'PLACED'` (line 23).
+  line 30), which rejects only CANCELLED orders. `ship` uses the correct check
+  `order['status'] != 'PLACED'` (line 24).
 - The other invalid transitions pass: ship SHIPPED (ST-I4), ship CANCELLED (ST-I7), cancel
   CANCELLED (ST-I8, stock is restored only once) and place on an existing ID (ST-I3, ST-I6,
   ST-I9).
