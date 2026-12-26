@@ -1,0 +1,129 @@
+##### run 1, file order: passed
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\besir_secilmis\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\besir_secilmis\Desktop\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demos/flaky/demo_before.py::test_cancel_restores_stock PASSED            [ 33%]
+demos/flaky/demo_before.py::test_ship_keeps_stock_reduced PASSED         [ 66%]
+demos/flaky/demo_before.py::test_unknown_order_id PASSED                 [100%]
+
+============================== 3 passed in 0.02s ==============================
+
+##### run 2, file order: passed
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\besir_secilmis\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\besir_secilmis\Desktop\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demos/flaky/demo_before.py::test_cancel_restores_stock PASSED            [ 33%]
+demos/flaky/demo_before.py::test_ship_keeps_stock_reduced PASSED         [ 66%]
+demos/flaky/demo_before.py::test_unknown_order_id PASSED                 [100%]
+
+============================== 3 passed in 0.02s ==============================
+
+##### run 3, file order: passed
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\besir_secilmis\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\besir_secilmis\Desktop\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demos/flaky/demo_before.py::test_cancel_restores_stock PASSED            [ 33%]
+demos/flaky/demo_before.py::test_ship_keeps_stock_reduced PASSED         [ 66%]
+demos/flaky/demo_before.py::test_unknown_order_id PASSED                 [100%]
+
+============================== 3 passed in 0.01s ==============================
+
+##### run 4, file order: passed
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\besir_secilmis\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\besir_secilmis\Desktop\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demos/flaky/demo_before.py::test_cancel_restores_stock PASSED            [ 33%]
+demos/flaky/demo_before.py::test_ship_keeps_stock_reduced PASSED         [ 66%]
+demos/flaky/demo_before.py::test_unknown_order_id PASSED                 [100%]
+
+============================== 3 passed in 0.01s ==============================
+
+##### run 5, file order: passed
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\besir_secilmis\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\besir_secilmis\Desktop\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demos/flaky/demo_before.py::test_cancel_restores_stock PASSED            [ 33%]
+demos/flaky/demo_before.py::test_ship_keeps_stock_reduced PASSED         [ 66%]
+demos/flaky/demo_before.py::test_unknown_order_id PASSED                 [100%]
+
+============================== 3 passed in 0.01s ==============================
+
+##### run 6, file order: passed
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\besir_secilmis\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\besir_secilmis\Desktop\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demos/flaky/demo_before.py::test_cancel_restores_stock PASSED            [ 33%]
+demos/flaky/demo_before.py::test_ship_keeps_stock_reduced PASSED         [ 66%]
+demos/flaky/demo_before.py::test_unknown_order_id PASSED                 [100%]
+
+============================== 3 passed in 0.01s ==============================
+
+##### run 7, file order: passed
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\besir_secilmis\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\besir_secilmis\Desktop\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demos/flaky/demo_before.py::test_cancel_restores_stock PASSED            [ 33%]
+demos/flaky/demo_before.py::test_ship_keeps_stock_reduced PASSED         [ 66%]
+demos/flaky/demo_before.py::test_unknown_order_id PASSED                 [100%]
+
+============================== 3 passed in 0.01s ==============================
+
+##### run 8, file order: passed
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\besir_secilmis\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\besir_secilmis\Desktop\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demos/flaky/demo_before.py::test_cancel_restores_stock PASSED            [ 33%]
+demos/flaky/demo_before.py::test_ship_keeps_stock_reduced PASSED         [ 66%]
+demos/flaky/demo_before.py::test_unknown_order_id PASSED                 [100%]
+
+============================== 3 passed in 0.01s ==============================
+
+##### run 9, file order: passed
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\besir_secilmis\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\besir_secilmis\Desktop\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demos/flaky/demo_before.py::test_cancel_restores_stock PASSED            [ 33%]
+demos/flaky/demo_before.py::test_ship_keeps_stock_reduced PASSED         [ 66%]
+demos/flaky/demo_before.py::test_unknown_order_id PASSED                 [100%]
+
+============================== 3 passed in 0.02s ==============================
+
+##### run 10, file order: passed
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\besir_secilmis\Desktop\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\besir_secilmis\Desktop\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demos/flaky/demo_before.py::test_cancel_restores_stock PASSED            [ 33%]
+demos/flaky/demo_before.py::test_ship_keeps_stock_reduced PASSED         [ 66%]
+demos/flaky/demo_before.py::test_unknown_order_id PASSED                 [100%]
+
+============================== 3 passed in 0.02s ==============================

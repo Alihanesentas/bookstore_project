@@ -1,0 +1,58 @@
+== 1_before_file_order (demo_before.py) ==
+run  1  file order  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run  2  file order  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run  3  file order  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run  4  file order  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run  5  file order  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run  6  file order  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run  7  file order  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run  8  file order  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run  9  file order  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run 10  file order  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+10 of 10 runs passed
+
+== 2_before_random_order (demo_before.py) ==
+run  1  seed  1  FAILED  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock(F)
+run  2  seed  2  FAILED  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock(F)
+run  3  seed  3  FAILED  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock(F)
+run  4  seed  4  FAILED  unknown_order_id > ship_keeps_stock_reduced > cancel_restores_stock(F)
+run  5  seed  5  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run  6  seed  6  FAILED  ship_keeps_stock_reduced > cancel_restores_stock(F) > unknown_order_id
+run  7  seed  7  passed  unknown_order_id > cancel_restores_stock > ship_keeps_stock_reduced
+run  8  seed  8  FAILED  unknown_order_id > ship_keeps_stock_reduced > cancel_restores_stock(F)
+run  9  seed  9  passed  cancel_restores_stock > unknown_order_id > ship_keeps_stock_reduced
+run 10  seed 10  FAILED  ship_keeps_stock_reduced > cancel_restores_stock(F) > unknown_order_id
+run 11  seed 11  passed  cancel_restores_stock > unknown_order_id > ship_keeps_stock_reduced
+run 12  seed 12  passed  cancel_restores_stock > unknown_order_id > ship_keeps_stock_reduced
+run 13  seed 13  passed  cancel_restores_stock > unknown_order_id > ship_keeps_stock_reduced
+run 14  seed 14  FAILED  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock(F)
+run 15  seed 15  FAILED  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock(F)
+run 16  seed 16  passed  cancel_restores_stock > unknown_order_id > ship_keeps_stock_reduced
+run 17  seed 17  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run 18  seed 18  FAILED  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock(F)
+run 19  seed 19  FAILED  ship_keeps_stock_reduced > cancel_restores_stock(F) > unknown_order_id
+run 20  seed 20  FAILED  ship_keeps_stock_reduced > cancel_restores_stock(F) > unknown_order_id
+8 of 20 runs passed
+
+== 3_after_random_order (demo_after.py) ==
+run  1  seed  1  passed  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock
+run  2  seed  2  passed  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock
+run  3  seed  3  passed  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock
+run  4  seed  4  passed  unknown_order_id > ship_keeps_stock_reduced > cancel_restores_stock
+run  5  seed  5  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run  6  seed  6  passed  ship_keeps_stock_reduced > cancel_restores_stock > unknown_order_id
+run  7  seed  7  passed  unknown_order_id > cancel_restores_stock > ship_keeps_stock_reduced
+run  8  seed  8  passed  unknown_order_id > ship_keeps_stock_reduced > cancel_restores_stock
+run  9  seed  9  passed  cancel_restores_stock > unknown_order_id > ship_keeps_stock_reduced
+run 10  seed 10  passed  ship_keeps_stock_reduced > cancel_restores_stock > unknown_order_id
+run 11  seed 11  passed  cancel_restores_stock > unknown_order_id > ship_keeps_stock_reduced
+run 12  seed 12  passed  cancel_restores_stock > unknown_order_id > ship_keeps_stock_reduced
+run 13  seed 13  passed  cancel_restores_stock > unknown_order_id > ship_keeps_stock_reduced
+run 14  seed 14  passed  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock
+run 15  seed 15  passed  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock
+run 16  seed 16  passed  cancel_restores_stock > unknown_order_id > ship_keeps_stock_reduced
+run 17  seed 17  passed  cancel_restores_stock > ship_keeps_stock_reduced > unknown_order_id
+run 18  seed 18  passed  ship_keeps_stock_reduced > unknown_order_id > cancel_restores_stock
+run 19  seed 19  passed  ship_keeps_stock_reduced > cancel_restores_stock > unknown_order_id
+run 20  seed 20  passed  ship_keeps_stock_reduced > cancel_restores_stock > unknown_order_id
+20 of 20 runs passed

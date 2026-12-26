@@ -1,0 +1,21 @@
+# final suite (tests/) in random order: DEMO_SEED=<seed> python -m pytest -q -p shuffle_plugin tests  (PYTHONPATH=demos/flaky)
+seed 1: 107 passed in 0.09s
+seed 2: 107 passed in 0.08s
+seed 3: 107 passed in 0.08s
+seed 4: 107 passed in 0.08s
+seed 5: 107 passed in 0.08s
+seed 6: 107 passed in 0.08s
+seed 7: 107 passed in 0.08s
+seed 8: 107 passed in 0.09s
+seed 9: 107 passed in 0.08s
+seed 10: 107 passed in 0.09s
+seed 11: 107 passed in 0.09s
+seed 12: 107 passed in 0.10s
+seed 13: 107 passed in 0.08s
+seed 14: 107 passed in 0.10s
+seed 15: 107 passed in 0.10s
+seed 16: 107 passed in 0.09s
+seed 17: 107 passed in 0.09s
+seed 18: 107 passed in 0.08s
+seed 19: 107 passed in 0.09s
+seed 20: 107 passed in 0.08s
