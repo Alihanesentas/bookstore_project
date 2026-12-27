@@ -56,6 +56,6 @@ These commands overwrite the recorded results in `evidence/`.
 |---|---|
 | `bookstore/` | Application (corrected; the original code is commit `208ca76`) |
 | `tests/` | Final test suite |
-| `docs/` | Test designs, traceability table, defect reports, report drafts |
+| `docs/` | Test designs, traceability table, defect reports; in the repository also the report text |
 | `evidence/` | Recorded outputs: baseline, original code, fixes, coverage, mutation, CI, flaky test |
 | `demos/flaky/` | Demonstration of an order-dependent test and its repair |

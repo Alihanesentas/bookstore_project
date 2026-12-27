@@ -25,8 +25,8 @@ follow on 22 Dec.
   Lines 171–296: pytest output with all 107 `PASSED` lines and the coverage table;
   line 325: artifact upload. Secrets in the log are masked by GitHub (`token: ***`).
 - `run_success/run_50792213720_summary.txt` – run summary (`gh run view 50792213720`).
-- `run_success/screenshot_run_50792213720.png` – screenshot of the run page (to be added; it
-  could not be taken from the command line on 21 Dec).
+- `run_success/screenshot_run_50792213720.png` – screenshot of the run page (taken on
+  27 Dec).
 
 ## How the log maps to the workflow
 

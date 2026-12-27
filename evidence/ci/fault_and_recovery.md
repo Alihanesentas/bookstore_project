@@ -68,6 +68,6 @@ The faulty commit stays in the history on purpose, as evidence.
 
 ## Files
 
-- `run_fault/`, `run_restored/`: full log (`gh run view <id> --log`) and summary
-  (`gh run view <id>`) of each run.
+- `run_fault/`, `run_restored/`: full log (`gh run view <id> --log`), summary
+  (`gh run view <id>`) and screenshot (taken on 27 Dec) of each run.
 - `run_fault/local_pytest_v.txt`: local run of the faulty code before the push.
